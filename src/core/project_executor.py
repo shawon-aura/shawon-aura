@@ -275,12 +275,17 @@ class WorkflowExecutor:
 
         if hasattr(workflow, "project_name"):
             project_name = workflow.project_name
-        else:
+        elif hasattr(workflow, "project"):
+            project_name = workflow.project
+        elif isinstance(workflow, dict):
             project_name = workflow.get("project", "Unnamed Project")
+        else:
+            project_name = "Unnamed Project"
 
         return ExecutionContext(
             project_id=str(project_id),
             project_name=project_name,
+            workflow=workflow,
             tasks=tasks,
             metadata={"workflow": workflow},
         )
